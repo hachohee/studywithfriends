@@ -343,6 +343,11 @@ EXTRA5_CALC = {2: 1, 7: 1, 3: 1, 5: 1, 0: 1}
 EXTRA5_THINK = {4: 1, 1: 1}
 EXTRA5_WORD = {7: 1, 2: 1, 4: 1}
 
+# 2026-11-29 몫
+EXTRA6_CALC = {0: 1, 2: 1, 4: 1, 5: 1, 6: 1}
+EXTRA6_THINK = {0: 1, 3: 1}
+EXTRA6_WORD = {1: 1, 4: 1, 6: 1}
+
 
 def fill(rng, fn, quota, seen):
     """종류별로 quota 개씩, 서로 다른 문제를 만들어 둔다."""
@@ -407,7 +412,12 @@ def build():
     extra5 = (interleave(fill(rng6, calc, EXTRA5_CALC, seen), sorted(EXTRA5_CALC)) +
               interleave(fill(rng6, think, EXTRA5_THINK, seen), sorted(EXTRA5_THINK)) +
               interleave(fill(rng6, word, EXTRA5_WORD, seen), sorted(EXTRA5_WORD)))
-    return base + extra + extra2 + extra3 + extra4 + extra5
+    # 2026-11-29 몫 — 역시 앞 문제 번호는 그대로, 맨 뒤에만 붙는다
+    rng7 = random.Random(20261129)
+    extra6 = (interleave(fill(rng7, calc, EXTRA6_CALC, seen), sorted(EXTRA6_CALC)) +
+              interleave(fill(rng7, think, EXTRA6_THINK, seen), sorted(EXTRA6_THINK)) +
+              interleave(fill(rng7, word, EXTRA6_WORD, seen), sorted(EXTRA6_WORD)))
+    return base + extra + extra2 + extra3 + extra4 + extra5 + extra6
 
 
 def main():
