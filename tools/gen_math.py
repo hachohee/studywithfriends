@@ -348,6 +348,11 @@ EXTRA6_CALC = {0: 1, 2: 1, 4: 1, 5: 1, 6: 1}
 EXTRA6_THINK = {0: 1, 3: 1}
 EXTRA6_WORD = {1: 1, 4: 1, 6: 1}
 
+# 2026-11-30(월) 하루치 — 앞의 290문제는 그대로 두고 맨 뒤에 10문제를 더 붙인다.
+EXTRA7_CALC = {2: 1, 7: 1, 3: 1, 4: 1, 1: 1}
+EXTRA7_THINK = {1: 1, 4: 1}
+EXTRA7_WORD = {0: 1, 5: 1, 8: 1}
+
 
 def fill(rng, fn, quota, seen):
     """종류별로 quota 개씩, 서로 다른 문제를 만들어 둔다."""
@@ -417,7 +422,12 @@ def build():
     extra6 = (interleave(fill(rng7, calc, EXTRA6_CALC, seen), sorted(EXTRA6_CALC)) +
               interleave(fill(rng7, think, EXTRA6_THINK, seen), sorted(EXTRA6_THINK)) +
               interleave(fill(rng7, word, EXTRA6_WORD, seen), sorted(EXTRA6_WORD)))
-    return base + extra + extra2 + extra3 + extra4 + extra5 + extra6
+    # 2026-11-30 몫 — 역시 앞 문제 번호는 그대로, 맨 뒤에만 붙는다
+    rng8 = random.Random(20261130)
+    extra7 = (interleave(fill(rng8, calc, EXTRA7_CALC, seen), sorted(EXTRA7_CALC)) +
+              interleave(fill(rng8, think, EXTRA7_THINK, seen), sorted(EXTRA7_THINK)) +
+              interleave(fill(rng8, word, EXTRA7_WORD, seen), sorted(EXTRA7_WORD)))
+    return base + extra + extra2 + extra3 + extra4 + extra5 + extra6 + extra7
 
 
 def main():
