@@ -424,6 +424,9 @@ def test_index():
           'index.html: Supabase 연동(kids_study_profiles/stamps) 유지')
     check('kidsStudyApp.snake.v1' in js and "emoji: '🐍'" in js, 'index.html: 찬우 🐍 캐릭터 유지')
     check("'p1', name: '찬우'" in js, 'index.html: 기본 자리 고정(state.joined) 유지')
+    # 화면 코드가 부르는 저장 함수가 실제로 있는 이름인지 (한자 세트 바꾸기에서 save() 미정의 오류가 났었다)
+    check(re.search(r'\bsave\(\)', js) is None and re.search(r'function persist\(', js) is not None,
+          'index.html: 저장은 persist()로 부른다(정의 없는 save() 호출 없음)')
 
     sw = open(SW, encoding='utf-8').read()
     m_ver = re.search(r"kids-study-app-v(\d+)", sw)

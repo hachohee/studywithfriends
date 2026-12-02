@@ -3549,7 +3549,7 @@ document.addEventListener('click', (e) => {
       const k = pid + ':' + todayKey() + ':' + lv;
       if (!state.hanjaOffset) state.hanjaOffset = {};
       state.hanjaOffset[k] = (state.hanjaOffset[k] || 0) + 1;
-      save();
+      persist();
       renderSubject();
       toast('새로운 한자 세트로 바꿨어요! 漢');
       break;
