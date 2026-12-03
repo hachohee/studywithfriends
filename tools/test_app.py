@@ -323,7 +323,7 @@ def test_rotation(data, cfg):
     check(all(len(g) >= per_day for g in hg), 'dailyIdxs: 한국사 주제마다 문제 %d개 이상' % per_day)
 
     seen_groups = []
-    for n in range(0, 16):
+    for n in range(0, len(hg)):
         g = hg[n % len(hg)]
         rnd = n // len(hg)
         idxs = [g[(rnd + k) % len(g)] for k in range(per_day)]
