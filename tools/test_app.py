@@ -562,6 +562,64 @@ def test_level_pools():
             check(all(it.get(k) for k in ('scene', 'title', 'situation', 'why', 'say', 'tip')), tag + ': 상황·해설·예쁜 말·팁')
 
 
+def test_char_videos():
+    """🎬 영상방 캐릭터별 영어 만화 — 4캐릭터 × 3~5편, 공식 채널 영상, 5~15분, 화면 연결."""
+    html = open(INDEX, encoding='utf-8').read()
+    js = re.search(r'<script>(.*)</script>', html, re.S).group(1)
+    data = parse_const(html, 'CHAR_VIDEOS')
+    if not check(data is not None, 'CHAR_VIDEOS: index.html에 데이터 있음'):
+        return
+    src = json.load(open(os.path.join(ROOT, 'data', 'char_videos.json'), encoding='utf-8'))
+    chars = data.get('characters') or []
+    check([c['id'] for c in chars] == ['miffy', 'peppa', 'arthur', 'pjmasks'],
+          'CHAR_VIDEOS: 캐릭터 4종(미피·페파피그·아서·파자마특공대) %s' % [c['name'] for c in chars])
+    seen = {}
+    total = 0
+    for c in chars:
+        tag = 'CHAR_VIDEOS[%s]' % c.get('id')
+        vids = c.get('videos') or []
+        total += len(vids)
+        check(3 <= len(vids) <= 5, tag + ': 영상 %d편(3~5편)' % len(vids))
+        for k in ('name', 'en', 'emoji', 'color', 'deep', 'soft', 'channel', 'channel_url'):
+            check(bool(c.get(k)), tag + ': %s 있음' % k)
+        for v in vids:
+            vt = tag + '/' + str(v.get('id'))
+            check(bool(re.match(r'^[A-Za-z0-9_-]{11}$', str(v.get('id') or ''))), vt + ': 유튜브 영상 id 형식')
+            check(v.get('id') not in seen, vt + ': 영상 id 중복 없음')
+            seen[v.get('id')] = 1
+            check(bool(v.get('title')) and bool(v.get('summary')), vt + ': 제목·한 줄 설명')
+            m = re.match(r'^(\d+):(\d\d)$', str(v.get('dur') or ''))
+            check(m and int(m.group(1)) * 60 + int(m.group(2)) == int(v.get('dur_s') or -1),
+                  vt + ': 길이 표기 %s = %s초' % (v.get('dur'), v.get('dur_s')))
+            check(240 <= int(v.get('dur_s') or 0) <= 960, vt + ': %s(5~15분 내외)' % v.get('dur'))
+            check('(' in v['title'] and ')' in v['title'], vt + ': 영어 원제를 괄호로 함께 표시')
+    check(total == 20, 'CHAR_VIDEOS: 영상 모두 %d편' % total)
+    # 원본 데이터와 화면 데이터가 같은지(생성기 실행 결과와 동일)
+    check([c['id'] for c in chars] == [c['id'] for c in src['characters']]
+          and all(len(a['videos']) == len(b['videos']) for a, b in zip(chars, src['characters']))
+          and all(x['id'] == y['id'] for a, b in zip(chars, src['characters']) for x, y in zip(a['videos'], b['videos'])),
+          'CHAR_VIDEOS: data/char_videos.json 과 동기화')
+    check(os.path.exists(os.path.join(ROOT, 'tools', 'gen_char_videos.py')), 'CHAR_VIDEOS: 생성기 tools/gen_char_videos.py 있음')
+    check('gen_char_videos.py' in open(os.path.join(ROOT, 'tools', 'build.py'), encoding='utf-8').read(),
+          'CHAR_VIDEOS: build.py 가 매번 다시 채움(매일 업데이트에도 유지)')
+    # 화면 연결
+    check('function charSectionHTML()' in js and 'charSectionHTML()' in js, 'index.html: 영상방에 캐릭터 섹션 함수')
+    m = re.search(r'function videoRoomHTML\(\)\s*\{(.*?)\n\}', js, re.S)
+    check(m and 'charSectionHTML()' in m.group(1), 'index.html: 영상방 화면이 캐릭터 섹션을 그린다')
+    check('data-action="char-pick"' in js, 'index.html: 캐릭터 고르기 버튼')
+    check(re.search(r"case 'char-pick':", js) is not None, 'index.html: 캐릭터 고르기 동작')
+    check('class="cv-grid"' in js and 'class="cv-card' in js, 'index.html: 캐릭터 카드 그리드')
+    check("https://www.youtube.com/watch?v=' + v.id" in js or 'https://www.youtube.com/watch?v=' + "' + v['id']" in js,
+          'index.html: 영상은 유튜브 실제 영상 주소로 열린다')
+    check('youtube.com/results' not in js[js.index('function charVideoCardHTML'):js.index('function charSectionHTML')],
+          'CHAR_VIDEOS: 검색 링크가 아니라 실제 영상 주소')
+    # 캐릭터 목록의 채널은 공식 채널이어야 한다
+    official = {'miffy': '@OfficialMiffy', 'peppa': '@PeppaPigOfficial', 'arthur': '@PBSKIDS', 'pjmasks': '@PJMasksOfficial'}
+    for c in chars:
+        check(official.get(c['id'], '?') in (c.get('channel_url') or ''),
+              'CHAR_VIDEOS[%s]: 공식 채널 %s' % (c['id'], official.get(c['id'])))
+
+
 def test_math_levels():
     html = open(INDEX, encoding='utf-8').read()
     levels = parse_const(html, 'MATH_LEVELS')
@@ -626,6 +684,7 @@ def main():
     test_new_subjects()
     test_hanja_sets()
     test_level_pools()
+    test_char_videos()
     test_math_levels()
     html = test_index()
     test_downloads_copy(html)

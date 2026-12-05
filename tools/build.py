@@ -64,7 +64,7 @@ def main():
     open(HTML, 'w', encoding='utf-8', newline='').write(new)
     print('subject pools:', {k: len(v) for k, v in banks.items()}, 'total', sum(len(v) for v in banks.values()))
     # 2~4단계 데이터(읽기 글·영어 문장·예쁘게 말하기 / 한자 비문학 / 수학)
-    for tool in ('gen_levels.py', 'gen_hanja.py', 'gen_math_levels.py'):
+    for tool in ('gen_levels.py', 'gen_hanja.py', 'gen_math_levels.py', 'gen_char_videos.py'):
         run_tool(tool)
 
 

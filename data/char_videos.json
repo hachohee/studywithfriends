@@ -1,0 +1,198 @@
+{
+  "updated": "2026-12-05",
+  "how": "공식 영어 유튜브 채널의 영상만 넣었어요. 각 영상은 YouTube oembed(200 응답 = 삭제·비공개 아님, 재생 가능)와 채널 목록의 길이 표시로 확인했어요. tools/gen_char_videos.py 가 이 파일을 index.html 의 CHAR_VIDEOS 블록에 넣습니다. 기존 항목은 지우지 말고 뒤에 덧붙이세요.",
+  "characters": [
+    {
+      "id": "miffy",
+      "name": "미피",
+      "en": "Miffy",
+      "emoji": "🐰",
+      "color": "#F06BA8",
+      "deep": "#B23F73",
+      "soft": "#FFF0F6",
+      "channel": "Miffy 공식 채널",
+      "channel_url": "https://www.youtube.com/@OfficialMiffy",
+      "videos": [
+        {
+          "id": "Uo9sJPwfCIg",
+          "title": "미피와 아기 (Miffy and the New Baby)",
+          "dur": "12:00",
+          "dur_s": 720,
+          "summary": "새 아기가 태어난 날, 미피가 언니가 되어 아기를 만나요."
+        },
+        {
+          "id": "Nrk5SHRCXqs",
+          "title": "눈 속의 발자국 (Following Footprints)",
+          "dur": "12:01",
+          "dur_s": 721,
+          "summary": "눈밭에 찍힌 발자국을 따라가며 누구의 발자국인지 맞혀 봐요."
+        },
+        {
+          "id": "aRadFhDbLBE",
+          "title": "미피의 애완동물 장기자랑 (Miffy's Marvellous Pet Talent Show)",
+          "dur": "12:01",
+          "dur_s": 721,
+          "summary": "미피네 마을에서 애완동물 장기자랑 대회가 열려요."
+        },
+        {
+          "id": "zgkoneknf5o",
+          "title": "그런티가 심술났어요 (Grunty is grumpy)",
+          "dur": "12:00",
+          "dur_s": 720,
+          "summary": "돼지 그런티의 기분이 심술이 났어요. 미피가 달래 줘요."
+        },
+        {
+          "id": "jQxukLNn8a0",
+          "title": "미피의 샌드위치 (Miffy's Sandwiches)",
+          "dur": "12:01",
+          "dur_s": 721,
+          "summary": "미피가 맛있는 샌드위치를 만들어 친구들과 나눠요."
+        }
+      ]
+    },
+    {
+      "id": "peppa",
+      "name": "페파피그",
+      "en": "Peppa Pig",
+      "emoji": "🐷",
+      "color": "#E8534F",
+      "deep": "#A32B27",
+      "soft": "#FFEDEC",
+      "channel": "Peppa Pig 공식 채널",
+      "channel_url": "https://www.youtube.com/@PeppaPigOfficial",
+      "videos": [
+        {
+          "id": "sTlxFPv5GmA",
+          "title": "롤러 디스코 (Roller Disco)",
+          "dur": "5:13",
+          "dur_s": 313,
+          "summary": "롤러스케이트를 신고 디스코에서 신나게 춤춰요."
+        },
+        {
+          "id": "GYFiJoCc9rc",
+          "title": "젤리 (Jelly)",
+          "dur": "5:13",
+          "dur_s": 313,
+          "summary": "젤리를 만들면 왜 흔들흔들 흔들릴까요?"
+        },
+        {
+          "id": "fQ6pMadIYLw",
+          "title": "트램펄린 (Trampolines)",
+          "dur": "5:13",
+          "dur_s": 313,
+          "summary": "페파와 조지가 트램펄린 위에서 폴짝폴짝 뛰어요."
+        },
+        {
+          "id": "zbyBsP5msjc",
+          "title": "변기 훈련 (Potty Training)",
+          "dur": "5:13",
+          "dur_s": 313,
+          "summary": "조지가 스스로 변기에 앉는 연습을 해요."
+        },
+        {
+          "id": "k2vq8gV5Lco",
+          "title": "부엉이 (The Owl)",
+          "dur": "5:13",
+          "dur_s": 313,
+          "summary": "밤에 들린 부엉부엉 소리, 누가 우는 걸까요?"
+        }
+      ]
+    },
+    {
+      "id": "arthur",
+      "name": "아서",
+      "en": "Arthur",
+      "emoji": "📚",
+      "color": "#E0A21B",
+      "deep": "#8A6100",
+      "soft": "#FFF6E2",
+      "channel": "PBS KIDS 공식 채널",
+      "channel_url": "https://www.youtube.com/@PBSKIDS",
+      "videos": [
+        {
+          "id": "2JMYazJC5ys",
+          "title": "돈이 없으면? (Cents-less)",
+          "dur": "13:12",
+          "dur_s": 792,
+          "summary": "아서가 돈을 아껴 쓰는 법을 배워요."
+        },
+        {
+          "id": "SSA6LFLXtgE",
+          "title": "체육 시간 (S.W.E.A.T.)",
+          "dur": "13:11",
+          "dur_s": 791,
+          "summary": "체육 시간만 되면 긴장되는 친구의 이야기예요."
+        },
+        {
+          "id": "yFKxJVOc81o",
+          "title": "이름에 담긴 뜻 (What's in a Name?)",
+          "dur": "13:12",
+          "dur_s": 792,
+          "summary": "내 이름에는 어떤 뜻이 담겨 있을까요?"
+        },
+        {
+          "id": "nuaq888PtM4",
+          "title": "제일 친한 친구 (Best Enemies)",
+          "dur": "13:11",
+          "dur_s": 791,
+          "summary": "사이좋은 친구 사이에도 다툼이 생겨요."
+        },
+        {
+          "id": "Xjriy-iizbw",
+          "title": "공주 문제 (The Princess Problem)",
+          "dur": "13:15",
+          "dur_s": 795,
+          "summary": "공주 놀이를 두고 친구들과 생각이 달라졌어요."
+        }
+      ]
+    },
+    {
+      "id": "pjmasks",
+      "name": "파자마특공대",
+      "en": "PJ Masks",
+      "emoji": "🦸",
+      "color": "#7A5BE0",
+      "deep": "#4A32A8",
+      "soft": "#F2EEFF",
+      "channel": "PJ Masks 공식 채널",
+      "channel_url": "https://www.youtube.com/@PJMasksOfficial",
+      "videos": [
+        {
+          "id": "rCYF8cb8AG0",
+          "title": "달빛 거품 공 (Moonfizzle Balls)",
+          "dur": "12:12",
+          "dur_s": 732,
+          "summary": "해가 지면 파자마특공대가 변신해 출동해요."
+        },
+        {
+          "id": "HGBRT8dDNsg",
+          "title": "축구 닌자 (Soccer Ninjalinos)",
+          "dur": "12:13",
+          "dur_s": 733,
+          "summary": "닌자들이 축구공을 가지고 장난을 쳐요."
+        },
+        {
+          "id": "lCxMG7_u7KI",
+          "title": "사자 사우루스 (Lionel-Saurus)",
+          "dur": "11:31",
+          "dur_s": 691,
+          "summary": "공룡처럼 변한 친구를 도와야 해요."
+        },
+        {
+          "id": "juEhYOFtj5M",
+          "title": "캣보이의 인형 (Catboy's Cuddly)",
+          "dur": "11:31",
+          "dur_s": 691,
+          "summary": "캣보이가 아끼는 인형이 사라졌어요."
+        },
+        {
+          "id": "8yVJbi2etwA",
+          "title": "피제이 로봇 (PJ Robot)",
+          "dur": "11:31",
+          "dur_s": 691,
+          "summary": "새 친구 로봇과 함께 힘을 모아요."
+        }
+      ]
+    }
+  ]
+}

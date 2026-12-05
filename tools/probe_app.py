@@ -56,6 +56,30 @@ JS = r"""
   safe('board', function () { showView('board'); out.boardLen = document.querySelector('#view-board').innerHTML.length; out.boardText = document.querySelector('#view-board').innerHTML; });
   safe('settings', function () { showView('settings'); out.setLen = document.querySelector('#view-settings').innerHTML.length; });
 
+  // 영상방: 캐릭터별 영어 만화 — 4캐릭터 · 고른 캐릭터의 영상 5편 · 캐릭터를 바꾸면 목록도 바뀐다
+  var vr = '';
+  safe('videos', function () { showView('videos'); vr = document.querySelector('#view-videos').innerHTML; });
+  function pickBlock(html) {
+    var i = html.indexOf('class="cv-pick"');
+    if (i < 0) return '';
+    return html.slice(i, html.indexOf('</div>', i));
+  }
+  out.videoRoom = {
+    chars: (vr.match(/class="cv-card/g) || []).length,
+    cards: (pickBlock(vr).match(/class="vcard"/g) || []).length,
+    watchLinks: (pickBlock(vr).match(/watch\?v=/g) || []).length,
+    miffy: pickBlock(vr).indexOf('Miffy and the New Baby') >= 0
+  };
+  charPick = 'arthur'; renderVideos();
+  var av = document.querySelector('#view-videos').innerHTML;
+  out.charSwitch = {
+    cards: (pickBlock(av).match(/class="vcard"/g) || []).length,
+    arthur: pickBlock(av).indexOf('Cents-less') >= 0,
+    noMiffy: pickBlock(av).indexOf('Miffy and the New Baby') < 0,
+    onCard: (av.match(/cv-card on/g) || []).length
+  };
+  charPick = 'miffy'; renderVideos();
+
   // 난이도: 연속 정답 5 → 다음 날 +1
   out.lvBefore = levelOf('p1', 'math');
   var ups = [];
@@ -202,6 +226,13 @@ def main():
     check(res['mathGrowSame'], '수학: 은행에 문제가 덧붙어도 오늘 문제 목록은 그대로')
     check(not res['hanjaOneSet'], '한자: 오늘 문제 3개가 한 세트 안에서만 나옴 ' + str(res['hanjaOneSet'])[:200])
     check(not res['pageErrs'], '페이지 오류 없음 ' + str(res['pageErrs'])[:300])
+    vroom = res['videoRoom']
+    check(vroom['chars'] == 4, '영상방: 캐릭터 버튼 4개 ' + str(vroom['chars']))
+    check(vroom['cards'] == 5 and vroom['watchLinks'] == 5, '영상방: 고른 캐릭터 영상 5편(유튜브 실제 주소) ' + str(vroom))
+    check(vroom['miffy'], '영상방: 처음 화면은 첫 캐릭터(미피) 영상')
+    sw = res['charSwitch']
+    check(sw['cards'] == 5 and sw['arthur'] and sw['noMiffy'] and sw['onCard'] == 1,
+          '영상방: 캐릭터를 바꾸면 그 캐릭터 영상으로 바뀐다 ' + str(sw))
     if not ok:
         sys.exit(1)
     print('\n전부 통과')
