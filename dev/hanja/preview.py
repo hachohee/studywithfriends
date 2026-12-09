@@ -1,7 +1,7 @@
 import json, sys
 from PIL import Image, ImageDraw, ImageFont
 FONT='/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.otf'
-S=json.load(open('/workspace/work/kids-study-app/dev/hanja/strokes2.json'))
+S=json.load(open('/workspace/work/kids-study-app/dev/hanja/strokes_new.json'))
 COLORS=['#e63946','#1d3557','#2a9d8f','#e9c46a','#9b5de5','#f4a261','#0077b6','#00b4d8','#ff006e','#6a4c93','#2b9348','#bc6c25']
 W=340; BOX=W-60
 img=Image.new('RGB',(W*len(S), W+20),'white')
