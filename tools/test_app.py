@@ -620,6 +620,11 @@ def test_char_videos():
               'CHAR_VIDEOS[%s]: 공식 채널 %s' % (c['id'], official.get(c['id'])))
 
 
+def _has_batchim_num(n):
+    """한글 수 읽기에 받침이 있는지 (10의 배수 '십', 1삼 3삼 6육 7칠 8팔 0영)."""
+    return n % 10 == 0 or n % 10 in (1, 3, 6, 7, 8)
+
+
 def test_math_levels():
     html = open(INDEX, encoding='utf-8').read()
     levels = parse_const(html, 'MATH_LEVELS')
@@ -637,6 +642,27 @@ def test_math_levels():
         check(not bad, 'MATH_LEVELS[%s]: 보기 3개·정답·풀이 (%s)' % (lv, '실패 %d건: %s' % (len(bad), bad[:2]) if bad else '전건 통과'))
         check(kinds.get('연산', 0) >= 20 and kinds.get('사고력', 0) >= 8 and kinds.get('서술형', 0) >= 8,
               'MATH_LEVELS[%s]: 종류별 %s' % (lv, kinds))
+        # 조사: 숫자 뒤(…27이 되었어요)는 숫자 받침으로, 단위 뒤(…56자루를·44장을)는 단위 받침으로
+        bad_josa = []
+        for it in bank:
+            text = it['q'] + ' ' + (it.get('why') or '')
+            for mm in re.finditer(r'(?<![\d/])(\d+)(이|가)(?= )', text):  # 분수(1/2이) 뒤는 제외
+                n, josa = int(mm.group(1)), mm.group(2)
+                if (josa == '이') != _has_batchim_num(n):
+                    bad_josa.append((it.get('q'), mm.group(0)))
+            for mm in re.finditer(r'(개|장|자루|권|명)(을|를|이|가|은|는)', text):
+                u, josa = mm.group(1), mm.group(2)
+                o = ord(u[-1]) - 0xAC00
+                has = o % 28 != 0
+                if josa in '을를':
+                    want = '을' if has else '를'
+                elif josa in '이가':
+                    want = '이' if has else '가'
+                else:
+                    want = '은' if has else '는'
+                if josa != want:
+                    bad_josa.append((it.get('q'), mm.group(0)))
+        check(not bad_josa, 'MATH_LEVELS[%s]: 숫자·단위 뒤 조사 (%s)' % (lv, '실패 %d건: %s' % (len(bad_josa), bad_josa[:2]) if bad_josa else '전건 통과'))
 
 
 def test_level_runtime():

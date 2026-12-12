@@ -25,6 +25,29 @@ def eul(n):
     return '을' if has_batchim(n) else '를'
 
 
+def iga(n):
+    return '이' if has_batchim(n) else '가'
+
+
+def _unit_batchim(u):
+    """단위 명사(개·장·자루·권·명 …)의 마지막 글자에 받침이 있는지.
+       조사는 숫자가 아니라 뒤에 붙는 단위에 맞춰야 한다 — '56자루을'(X) → '56자루를'(O)."""
+    o = ord(u[-1]) - 0xAC00
+    return 0 <= o < 11172 and o % 28 != 0
+
+
+def ueul(u):
+    return '을' if _unit_batchim(u) else '를'
+
+
+def uiga(u):
+    return '이' if _unit_batchim(u) else '가'
+
+
+def ueun(u):
+    return '은' if _unit_batchim(u) else '는'
+
+
 def mk(rng, q, ans, why, kind, unit='', wrong=(), maxv=9999, text=False):
     """보기 3개(정답 포함, 위치는 무작위). text=True면 답이 글자(시각·분수·소수)일 때."""
     if text:
@@ -119,7 +142,7 @@ def think2(rng, t):
     if t == 2:          # 거꾸로 구하기
         x, k = rng.randint(20, 60), rng.randint(11, 30)
         total = x + k
-        q = f'어떤 수에 {k}{eul(k)} 더했더니 {total}이 되었어요. 어떤 수는?'
+        q = f'어떤 수에 {k}{eul(k)} 더했더니 {total}{iga(total)} 되었어요. 어떤 수는?'
         return mk(rng, q, x, f'거꾸로 생각해요. {total}−{k}={x}.', '사고력', maxv=99, wrong=[total + k, x + 10])
     # 줄 서기
     nm, eun, ga = rng.choice(NAMES)
@@ -133,18 +156,18 @@ def word2(rng, t):
     ob, u = rng.choice(OBJS)
     if t == 0:
         a, b = rng.randint(24, 58), rng.randint(17, 39)
-        return mk(rng, f'{nm}{eun} {ob} {a}{u}{eul(a)} 가지고 있고, 동생은 {b}{u}{eul(b)} 가지고 있어요. 둘이 가진 것은 모두 몇 {u}일까요?',
+        return mk(rng, f'{nm}{eun} {ob} {a}{u}{ueul(u)} 가지고 있고, 동생은 {b}{u}{ueul(u)} 가지고 있어요. 둘이 가진 것은 모두 몇 {u}일까요?',
                   a + b, f'합치는 문제예요. 식: {a}+{b}={a + b}, 답: {a + b}{u}', '서술형', u, maxv=199, wrong=[abs(a - b)])
     if t == 1:
         a, b = rng.randint(52, 94), rng.randint(18, 47)
-        return mk(rng, f'{nm}{eun} {ob} {a}{u}{eul(a)} 모았어요. 그중 {b}{u}{eul(b)} 동생에게 주었어요. 남은 것은 몇 {u}일까요?',
+        return mk(rng, f'{nm}{eun} {ob} {a}{u}{ueul(u)} 모았어요. 그중 {b}{u}{ueul(u)} 동생에게 주었어요. 남은 것은 몇 {u}일까요?',
                   a - b, f'덜어내는 문제예요. 식: {a}−{b}={a - b}, 답: {a - b}{u}', '서술형', u, maxv=99)
     if t == 2:
         a, b = rng.randint(3, 9), rng.randint(3, 9)
         return mk(rng, f'한 봉지에 {ob} {a}{u}씩 들어 있어요. {b}봉지에는 모두 몇 {u}일까요?',
                   a * b, f'똑같은 것이 {b}묶음이에요. 식: {a}×{b}={a * b}, 답: {a * b}{u}', '서술형', u, maxv=99, wrong=[a + b])
     a, b = rng.randint(45, 92), rng.randint(12, 40)
-    return mk(rng, f'{nm}{eun} {ob} {a}{u}, 동생은 {b}{u}{eul(b)} 가지고 있어요. {nm}{ga} 동생보다 몇 {u} 더 많을까요?',
+    return mk(rng, f'{nm}{eun} {ob} {a}{u}, 동생은 {b}{u}{ueul(u)} 가지고 있어요. {nm}{ga} 동생보다 몇 {u} 더 많을까요?',
               a - b, f'차이를 구하는 문제예요. 식: {a}−{b}={a - b}, 답: {a - b}{u}', '서술형', u, maxv=99, wrong=[a + b])
 
 
@@ -165,10 +188,10 @@ def calc3(rng, t):
     if t == 3:          # 나눗셈 (나누어떨어짐)
         b = rng.randint(2, 9); q = rng.randint(2, 9)
         a = b * q
-        return mk(rng, f'{a} ÷ {b} = ?', q, f'{a}÷{b}={q}. {b}×{q}={a}이니까 {a} 안에 {b}가 {q}번 들어가요.', '연산', maxv=20, wrong=[a - b, q + 1])
+        return mk(rng, f'{a} ÷ {b} = ?', q, f'{a}÷{b}={q}. {b}×{q}={a}{iga(a)}니까 {a} 안에 {b}{iga(b)} {q}번 들어가요.', '연산', maxv=20, wrong=[a - b, q + 1])
     if t == 4:          # □ × a = b
         a, q = rng.randint(2, 9), rng.randint(2, 9)
-        return mk(rng, f'□ × {a} = {a * q}  에서 □는?', q, f'곱해서 {a * q}가 되는 수예요. {a * q}÷{a}={q}.', '연산', maxv=20, wrong=[a * q, q + 1])
+        return mk(rng, f'□ × {a} = {a * q}  에서 □는?', q, f'곱해서 {a * q}{iga(a * q)} 되는 수예요. {a * q}÷{a}={q}.', '연산', maxv=20, wrong=[a * q, q + 1])
     # 세 수 (곱셈이 섞인 계산)
     a, b, c = rng.randint(2, 5), rng.randint(2, 5), rng.randint(2, 9)
     return mk(rng, f'{a} × {b} + {c} = ?', a * b + c, f'곱셈을 먼저 해요. {a}×{b}={a * b}, {a * b}+{c}={a * b + c}.', '연산', maxv=99)
@@ -196,7 +219,7 @@ def think3(rng, t):
                   wrong=[int(''.join(map(str, sorted(ds))))])
     # 거꾸로 곱셈
     a, q = rng.randint(3, 8), rng.randint(3, 9)
-    return mk(rng, f'어떤 수에 {a}{eul(a)} 곱했더니 {a * q}이 되었어요. 어떤 수는?', q,
+    return mk(rng, f'어떤 수에 {a}{eul(a)} 곱했더니 {a * q}{iga(a * q)} 되었어요. 어떤 수는?', q,
               f'거꾸로 나누어요. {a * q}÷{a}={q}.', '사고력', maxv=50, wrong=[a * q, q + 1])
 
 
@@ -210,14 +233,14 @@ def word3(rng, t):
     if t == 1:
         b, q = rng.randint(2, 6), rng.randint(2, 8)
         a = b * q
-        return mk(rng, f'{ob} {a}{u}{eul(a)} {b}명이 똑같이 나누어 가졌어요. 한 명은 몇 {u}씩 가질까요?', q,
+        return mk(rng, f'{ob} {a}{u}{ueul(u)} {b}명이 똑같이 나누어 가졌어요. 한 명은 몇 {u}씩 가질까요?', q,
                   f'똑같이 나누는 문제예요. 식: {a}÷{b}={q}, 답: {q}{u}', '서술형', u, maxv=20, wrong=[a - b])
     if t == 2:
         a, b = rng.randint(140, 390), rng.randint(120, 260)
         return mk(rng, f'도서관에 책이 {a}권 있었어요. 오늘 {b}권을 더 들여왔어요. 지금은 몇 권일까요?', a + b,
                   f'합치는 문제예요. 식: {a}+{b}={a + b}, 답: {a + b}권', '서술형', '권', maxv=999)
     a, b = rng.randint(48, 96), rng.randint(13, 45)
-    return mk(rng, f'가게에 {ob} {a}{u} 있었어요. 오전에 {b}{u}{eul(b)} 팔았어요. 남은 것은 몇 {u}일까요?', a - b,
+    return mk(rng, f'가게에 {ob} {a}{u} 있었어요. 오전에 {b}{u}{ueul(u)} 팔았어요. 남은 것은 몇 {u}일까요?', a - b,
               f'덜어내는 문제예요. 식: {a}−{b}={a - b}, 답: {a - b}{u}', '서술형', u, maxv=99)
 
 
@@ -279,7 +302,7 @@ def think4(rng, t):
     # 큰 수 비교
     xs = rng.sample(range(100, 999), 3)
     big = max(xs)
-    return mk(rng, f'{xs[0]}, {xs[1]}, {xs[2]} 중 가장 큰 수는?', big, f'백의 자리부터 비교해요. {big}이 가장 커요.', '사고력', maxv=999, wrong=[min(xs), sorted(xs)[1]])
+    return mk(rng, f'{xs[0]}, {xs[1]}, {xs[2]} 중 가장 큰 수는?', big, f'백의 자리부터 비교해요. {big}{iga(big)} 가장 커요.', '사고력', maxv=999, wrong=[min(xs), sorted(xs)[1]])
 
 
 def word4(rng, t):
@@ -287,13 +310,13 @@ def word4(rng, t):
     ob, u = rng.choice(OBJS)
     if t == 0:
         a, b, c = rng.randint(12, 24), rng.randint(3, 6), rng.randint(5, 15)
-        return mk(rng, f'{nm}{eun} 한 상자에 {ob} {a}{u}씩 {b}상자를 준비했어요. 그중 {c}{u}{eul(c)} 친구에게 나눠 주었어요. 남은 것은 몇 {u}일까요?',
+        return mk(rng, f'{nm}{eun} 한 상자에 {ob} {a}{u}씩 {b}상자를 준비했어요. 그중 {c}{u}{ueul(u)} 친구에게 나눠 주었어요. 남은 것은 몇 {u}일까요?',
                   a * b - c, f'곱한 뒤 빼요. 식: {a}×{b}−{c}={a * b - c}, 답: {a * b - c}{u}', '서술형', u, maxv=500, wrong=[a * b + c])
     if t == 1:
         b, q, r = rng.randint(3, 6), rng.randint(4, 8), rng.randint(1, 3)
         a = b * q + r
-        return mk(rng, f'{ob} {a}{u}{eul(a)} {b}명이 똑같이 나누면 남는 {u}은 몇 {u}일까요?',
-                  r, f'{a}÷{b}={q} 나머지 {r}. 한 명이 {q}{u}씩 가지고 {r}{u}이 남아요.', '서술형', u, maxv=20, wrong=[q])
+        return mk(rng, f'{ob} {a}{u}{ueul(u)} {b}명이 똑같이 나누면 남는 {u}{ueun(u)} 몇 {u}일까요?',
+                  r, f'{a}÷{b}={q} 나머지 {r}. 한 명이 {q}{u}씩 가지고 {r}{u}{uiga(u)} 남아요.', '서술형', u, maxv=20, wrong=[q])
     if t == 2:
         a = rng.randint(11, 29) / 10
         b = rng.randint(11, 29) / 10
