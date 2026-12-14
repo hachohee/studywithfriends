@@ -423,6 +423,11 @@ EXTRA21_CALC = {3: 1, 6: 1, 1: 1, 7: 1, 5: 1}
 EXTRA21_THINK = {2: 1, 5: 1}
 EXTRA21_WORD = {1: 1, 6: 1, 3: 1}
 
+# 2026-12-15 몫 (연산 유형 4는 조합이 13가지뿐이라 쓰지 않는다)
+EXTRA22_CALC = {1: 1, 6: 1, 3: 1, 7: 1, 5: 1}
+EXTRA22_THINK = {1: 1, 4: 1}
+EXTRA22_WORD = {2: 1, 6: 1, 3: 1}
+
 
 def fill(rng, fn, quota, seen):
     """종류별로 quota 개씩, 서로 다른 문제를 만들어 둔다."""
@@ -567,9 +572,14 @@ def build():
     extra21 = (interleave(fill(rng22, calc, EXTRA21_CALC, seen), sorted(EXTRA21_CALC)) +
                interleave(fill(rng22, think, EXTRA21_THINK, seen), sorted(EXTRA21_THINK)) +
                interleave(fill(rng22, word, EXTRA21_WORD, seen), sorted(EXTRA21_WORD)))
+    # 2026-12-15 몫 — 역시 앞 문제 번호는 그대로, 맨 뒤에만 붙는다
+    rng23 = random.Random(20261215)
+    extra22 = (interleave(fill(rng23, calc, EXTRA22_CALC, seen), sorted(EXTRA22_CALC)) +
+               interleave(fill(rng23, think, EXTRA22_THINK, seen), sorted(EXTRA22_THINK)) +
+               interleave(fill(rng23, word, EXTRA22_WORD, seen), sorted(EXTRA22_WORD)))
     return (base + extra + extra2 + extra3 + extra4 + extra5 + extra6 + extra7 + extra8 + extra9 +
             extra10 + extra11 + extra12 + extra13 + extra14 + extra15 + extra16 + extra17 + extra18 +
-            extra19 + extra20 + extra21)
+            extra19 + extra20 + extra21 + extra22)
 
 
 def main():
